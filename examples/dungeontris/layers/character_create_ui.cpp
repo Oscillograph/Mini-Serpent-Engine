@@ -1,3 +1,4 @@
+#include "mse/utils/logger.h"
 #include <mse/systems/platform/events/events.h>
 #include <mse/systems/windows/layers/gui/items/checkbox.h>
 #include <dungeontris/layers.h>
@@ -146,6 +147,15 @@ void CharacterCreateUILayer::OnInit()
 		{38, 88, 14, 13},
 		{52, 88, 14, 13},
 		{66, 88, 14, 13})));
+	hardcoreTetrisMod->callbacks[mse::EventTypes::GUIItemMouseButtonUp] = [&](SDL_Event* event){
+		if (hardcoreTetrisMod->state == mse::gui::CheckboxStates::Checked)
+		{
+			DTetris::tetrisEngineData.gameDifficulty = 2;
+		} else {
+			DTetris::tetrisEngineData.gameDifficulty = 1;
+		}
+		MSE_TRACE("DTetris::tetrisEngineData.gameDifficulty = ", DTetris::tetrisEngineData.gameDifficulty);
+	};
 	mse::gui::Text* hardcoreTetrisModText = (mse::gui::Text*)AddElement(new mse::gui::Text(
 		this,
 		U"Хардкор",
@@ -154,6 +164,13 @@ void CharacterCreateUILayer::OnInit()
 		{128, 255, 128, 255}));
 	hardcoreTetrisModText->callbacks[mse::EventTypes::GUIItemMouseButtonDown] = [&](SDL_Event* event){
 		hardcoreTetrisMod->Toggle();
+		if (hardcoreTetrisMod->state == mse::gui::CheckboxStates::Checked)
+		{
+			DTetris::tetrisEngineData.gameDifficulty = 2;
+		} else {
+			DTetris::tetrisEngineData.gameDifficulty = 1;
+		}
+		MSE_TRACE("DTetris::tetrisEngineData.gameDifficulty = ", DTetris::tetrisEngineData.gameDifficulty);
 	};
 
 	mse::gui::Button* proceedBtn = (mse::gui::Button*)(AddElement(new mse::gui::Button(

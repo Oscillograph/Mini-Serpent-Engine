@@ -249,7 +249,7 @@ namespace DTetris
         CharacterStats stats_max;
         CharacterStats stats; // during battle
         Class main_class = {Classes::None, 0};
-        Class sub_class = {Classes::None, 0}; // TODO: remove subclasses mechanic
+        bool boss = false;
         std::vector<Traits> traits = {};
         std::vector<Weapon> drop_list = {};
         glm::uvec4 sprite_whole_area = {0, 0, 0, 0};
@@ -301,13 +301,16 @@ namespace DTetris
 
     struct GameDB
     {
-        std::unordered_map<size_t, Weapon> weapons;
-        std::unordered_map<DamageType, DamageTypeName> damageTypes;
-        std::unordered_map<size_t, Armor> armors;
-        std::unordered_map<Traits, Trait> traits;
-        std::unordered_map<Classes, CharacterClass> classes;
-        std::unordered_map<int, Character> characters;
-        int level_max;
+        std::unordered_map<size_t, Weapon> weapons = {};
+        std::unordered_map<DamageType, DamageTypeName> damageTypes = {};
+        std::unordered_map<size_t, Armor> armors = {};
+        std::unordered_map<Traits, Trait> traits = {};
+        std::unordered_map<Classes, CharacterClass> classes = {};
+        // std::unordered_map<int, Character> characters = {};
+        std::vector<Character> characters = {};
+        std::map<size_t, std::vector<Character*>> characters_by_level = {};
+        std::vector<Character*> characters_bosses = {};
+        int level_max = 0;
     };
 
     // game configuration

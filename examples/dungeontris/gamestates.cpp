@@ -233,7 +233,7 @@ bool CharacterCreatePageState::OnExit(bool pass_layer)
         game.inputStats,          // stats_max
         game.inputStats,          // stats
         {game.inputClass, 1},    // main class
-        {DTetris::Classes::None, 0},    // sub class
+        false,    // boss?!
         {},   // traits
         {},  // drop
         gameDB.classes[game.inputClass].sprite_whole_area, // sprite_whole_area

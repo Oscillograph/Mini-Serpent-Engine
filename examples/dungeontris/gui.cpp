@@ -363,5 +363,292 @@ namespace mse
 
 			MSE_CORE_LOG("StoreItem: texture edited");
 		}
+
+
+
+		// Hint for traits and weapons
+		HintWithCaption::HintWithCaption()
+		{}
+
+		HintWithCaption::HintWithCaption(
+			Layer* layer,
+			GUIItem* parent,
+			const std::u32string& caption,
+			const std::u32string& text,
+			const glm::ivec4& area,
+			const glm::uvec4& bgColor,
+			const glm::uvec4& textColor,
+			Texture* bgImage,
+			int pxSize,
+			bool border,
+			const glm::uvec4& borderColor
+		)
+		{
+			Init(layer,
+				parent,
+				caption,
+				text,
+				area,
+				bgColor,
+				textColor,
+				bgImage,
+				pxSize,
+				border,
+				borderColor
+			);
+		}
+
+		void HintWithCaption::Init(
+			Layer* layer,
+			GUIItem* parent,
+			const std::u32string& caption,
+			const std::u32string& text,
+			const glm::ivec4& area,
+			const glm::uvec4& bgColor,
+			const glm::uvec4& textColor,
+			Texture* bgImage, int pxSize,
+			bool border,
+			const glm::uvec4& borderColor)
+		{
+			parentLayer = layer;
+			windowUser = layer->GetWindow();
+			layerArea = area;
+			m_elementName = "Hint";
+
+			m_caption = caption;
+			m_text = text;
+			m_pxSize = pxSize;
+			layerArea = area;
+			m_backgroundColor = bgColor;
+			m_borderColor = borderColor;
+			m_textColor = textColor;
+			m_showBorder = border;
+
+			layerMask.resize(area.z * layerArea.w);
+			for (size_t x = 0; x < (size_t)layerArea.z; ++x)
+			{
+				for (size_t y = 0; y < (size_t)layerArea.w; ++y)
+				{
+					layerMask[x + y*layerArea.z] = id;
+				}
+			}
+
+			// init texture and draw upon it
+
+			// bind
+			BindTo(parent);
+
+			// controller
+			// setup interaction
+			callbacks[EventTypes::GUIItemMouseButtonDown] = [&](SDL_Event* event){
+			};
+
+			callbacks[EventTypes::GUIItemMouseButtonUp] = [&](SDL_Event* event){
+			};
+
+			callbacks[EventTypes::GUIItemMouseOver] = [&](SDL_Event* event){
+			};
+
+			callbacks[EventTypes::GUIItemMouseOut] = [&](SDL_Event* event){
+			};
+		}
+
+		HintWithCaption::~HintWithCaption()
+		{
+			UnBind(true);
+
+			delete hintCaption;
+			hintCaption = nullptr;
+
+			delete hintText;
+			hintText = nullptr;
+
+			if (m_texture)
+			{
+				ResourceManager::DropResource(m_texture, windowUser);
+				MSE_CORE_LOG("Hint: texture dropped");
+			}
+		}
+
+		// general GUIItem interface
+		void HintWithCaption::Display()
+		{
+			if (isEnabled && isVisible && hintCaption && hintText)
+			{
+				if (hintCaption->isVisible)
+				{
+					SDL_FRect destRect = {
+						(float)layerArea.x / WindowManager::GetCurrentWindow()->GetPrefs().width,
+						(float)layerArea.y / WindowManager::GetCurrentWindow()->GetPrefs().height,
+						(float)layerArea.z / WindowManager::GetCurrentWindow()->GetPrefs().width,
+						(float)layerArea.w / WindowManager::GetCurrentWindow()->GetPrefs().height,
+					};
+
+					SDL_Rect srcRect = {0, 0, layerArea.z, layerArea.w};
+
+					Renderer::DrawTexture((Texture*)(hintText->GetTexture()->data), &destRect, &srcRect);
+				}
+
+				if (hintText->isVisible)
+				{
+					SDL_FRect destRect = {
+						(float)layerArea.x / WindowManager::GetCurrentWindow()->GetPrefs().width,
+						(float)layerArea.y / WindowManager::GetCurrentWindow()->GetPrefs().height,
+						(float)layerArea.z / WindowManager::GetCurrentWindow()->GetPrefs().width,
+						(float)layerArea.w / WindowManager::GetCurrentWindow()->GetPrefs().height,
+					};
+
+					SDL_Rect srcRect = {0, 0, layerArea.z, layerArea.w};
+
+					Renderer::DrawTexture((Texture*)(hintText->GetTexture()->data), &destRect, &srcRect);
+				}
+			}
+		}
+
+		bool HintWithCaption::HandleEvent(EventTypes eventType, SDL_Event* event)
+		{
+			return false;
+		}
+
+		// unique Hint interface
+		void HintWithCaption::ChangeText(const std::u32string& text)
+		{
+			if (hintText)
+			{
+				hintText->ChangeText(text);
+			} else {
+				MSE_LOG("Hint: no hintText initialized.");
+			}
+		}
+
+		void HintWithCaption::BindTo(GUIItem* parent)
+		{
+			UnBind();
+
+			if (parent)
+			{
+				// store original parent's callbacks to call'em later
+				m_parent = parent;
+
+				if (m_parent->callbacks.find(mse::EventTypes::GUIItemMouseOver) != m_parent->callbacks.end())
+				{
+					parent_callbacks[mse::EventTypes::GUIItemMouseOver] = m_parent->callbacks[mse::EventTypes::GUIItemMouseOver];
+				}
+				if (m_parent->callbacks.find(mse::EventTypes::GUIItemMouseMove) != m_parent->callbacks.end())
+				{
+					parent_callbacks[mse::EventTypes::GUIItemMouseMove] = m_parent->callbacks[mse::EventTypes::GUIItemMouseMove];
+				}
+				if (m_parent->callbacks.find(mse::EventTypes::GUIItemMouseOut) != m_parent->callbacks.end())
+				{
+					parent_callbacks[mse::EventTypes::GUIItemMouseOut] = m_parent->callbacks[mse::EventTypes::GUIItemMouseOut];
+				}
+
+				// override parent's callbacks
+				parent->callbacks[mse::EventTypes::GUIItemMouseOver] = [&](SDL_Event* event)
+				{
+					MoveHintText(event);
+
+					if (!hintText->isVisible)
+					{
+						hintText->isVisible = true;
+					}
+
+					if (parent_callbacks.find(mse::EventTypes::GUIItemMouseOver) != parent_callbacks.end())
+					{
+						parent_callbacks[mse::EventTypes::GUIItemMouseOver](event);
+					}
+				};
+
+				parent->callbacks[mse::EventTypes::GUIItemMouseMove] = [&](SDL_Event* event)
+				{
+					MoveHintText(event);
+
+					if (!hintText->isVisible)
+					{
+						hintText->isVisible = true;
+					}
+
+					if (parent_callbacks.find(mse::EventTypes::GUIItemMouseMove) != parent_callbacks.end())
+					{
+						parent_callbacks[mse::EventTypes::GUIItemMouseMove](event);
+					}
+				};
+
+				parent->callbacks[mse::EventTypes::GUIItemMouseOut] = [&](SDL_Event* event)
+				{
+					MoveHintText(event);
+
+					if (hintText->isVisible)
+					{
+						hintText->isVisible = false;
+					}
+
+					if (parent_callbacks.find(mse::EventTypes::GUIItemMouseOut) != parent_callbacks.end())
+					{
+						parent_callbacks[mse::EventTypes::GUIItemMouseOut](event);
+					}
+				};
+			}
+		}
+
+		void HintWithCaption::UnBind(bool die)
+		{
+			if (m_parent && !die)
+			{
+				if (parent_callbacks.find(mse::EventTypes::GUIItemMouseOver) != parent_callbacks.end())
+				{
+					m_parent->callbacks[mse::EventTypes::GUIItemMouseOver] = parent_callbacks[mse::EventTypes::GUIItemMouseOver];
+					parent_callbacks.erase(mse::EventTypes::GUIItemMouseOver);
+				}
+				if (parent_callbacks.find(mse::EventTypes::GUIItemMouseMove) != parent_callbacks.end())
+				{
+					m_parent->callbacks[mse::EventTypes::GUIItemMouseMove] = parent_callbacks[mse::EventTypes::GUIItemMouseMove];
+					parent_callbacks.erase(mse::EventTypes::GUIItemMouseMove);
+				}
+				if (parent_callbacks.find(mse::EventTypes::GUIItemMouseOut) != parent_callbacks.end())
+				{
+					m_parent->callbacks[mse::EventTypes::GUIItemMouseOut] = parent_callbacks[mse::EventTypes::GUIItemMouseOut];
+					parent_callbacks.erase(mse::EventTypes::GUIItemMouseOut);
+				}
+			}
+
+			parent_callbacks.clear();
+
+			m_parent = nullptr;
+		}
+
+		void HintWithCaption::MoveHintText(SDL_Event* event)
+		{
+			SDL_Point correctMousePos = {
+				(int)roundf(event->motion.x / windowUser->GetScale().x),
+				(int)roundf(event->motion.y / windowUser->GetScale().y)
+			};
+
+			if (windowUser->GetPrefs().width > correctMousePos.x + hintText->layerArea.z + 2)
+			{
+				hintText->layerArea.x = correctMousePos.x + 2;
+			} else {
+				hintText->layerArea.x = correctMousePos.x - hintText->layerArea.z - 2;
+			}
+
+			if (hintText->layerArea.x < 0)
+			{
+				hintText->layerArea.x = 0;
+			}
+			layerArea.x = hintText->layerArea.x;
+
+			if (windowUser->GetPrefs().height > correctMousePos.y + hintText->layerArea.w + 2)
+			{
+				hintText->layerArea.y = correctMousePos.y + 2;
+			} else {
+				hintText->layerArea.y = correctMousePos.y - hintText->layerArea.w - 2;
+			}
+
+			if (hintText->layerArea.y < 0)
+			{
+				hintText->layerArea.y = 0;
+			}
+			layerArea.y = hintText->layerArea.y;
+		}
 	}
 }

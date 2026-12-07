@@ -96,12 +96,15 @@ namespace DTetris
 
         if (data.size() > 0)
         {
+            gamedb.characters.resize(data.size());
+
             // fill gamedb.characters
             for (size_t i = 0; i < data.size(); ++i)
             {
                 if (!data[i]["name"] ||
                     !data[i]["race"] ||
                     !data[i]["level"] ||
+                    !data[i]["boss"] ||
                     !data[i]["stats_max"] ||
                     !data[i]["traits"] ||
                     !data[i]["drops"] ||
@@ -134,7 +137,7 @@ namespace DTetris
                         data[i]["stats_max"][4].as<float>()   // endurance
                     },
                     {Classes::None, 0},
-                    {Classes::None, 0},
+                    data[i]["boss"].as<bool>(),
                     {}, // traits - filled later
                     {}, // drops - filled later
                     data[i]["sprite_whole_area"].as<glm::uvec4>(), // whole sprite
@@ -159,6 +162,13 @@ namespace DTetris
                 for (size_t j = 0; j < data[i]["drops"].size(); ++j)
                 {
                     gamedb.characters[i].drop_list.push_back(gamedb.weapons[data[i]["drops"][j].as<int>()]);
+                }
+
+                gamedb.characters_by_level[gamedb.characters[i].level].push_back(&(gamedb.characters[i]));
+
+                if (gamedb.characters[i].boss)
+                {
+                    gamedb.characters_bosses.push_back(&(gamedb.characters[i]));
                 }
             }
 

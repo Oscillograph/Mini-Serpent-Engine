@@ -3,6 +3,7 @@
 
 #include <mse/systems/windows/layers/gui/guiitem.h>
 #include <mse/systems/windows/layers/gui/items/button.h>
+#include <mse/systems/windows/layers/gui/items/text.h>
 
 namespace mse
 {
@@ -56,6 +57,71 @@ namespace mse
 			std::u32string m_text = U"";
 
 			void SetupTexture();
+		};
+
+		// hints for traits and weapons
+		class HintWithCaption : public GUIItem
+		{
+		public:
+			using func = std::function<void(SDL_Event*)>;
+
+			// general initialization
+			HintWithCaption();
+			HintWithCaption(Layer* layer,
+				GUIItem* parent,
+				const std::u32string& caption,
+				const std::u32string& text,
+				const glm::ivec4& area,
+				const glm::uvec4& bgColor,
+				const glm::uvec4& textColor,
+				Texture* bgImage = nullptr,
+				int pxSize = 1,
+				bool border = true,
+				const glm::uvec4& borderColor = {255, 255, 255, 255}
+			);
+			void Init(Layer* layer,
+				GUIItem* parent,
+				const std::u32string& caption,
+				const std::u32string& text,
+				const glm::ivec4& area,
+				const glm::uvec4& bgColor,
+				const glm::uvec4& textColor,
+				Texture* bgImage = nullptr,
+				int pxSize = 1,
+				bool border = false,
+				const glm::uvec4& borderColor = {255, 255, 255, 255}
+			);
+			virtual ~HintWithCaption();
+
+			// general GUIItem interface
+			virtual void Display() override;
+			virtual bool HandleEvent(EventTypes eventType, SDL_Event* event) override;
+
+			// unique Hint interface
+			// bool showBorder = false;
+			// std::vector<GUIItem> elements = {};
+
+			void ChangeText(const std::u32string& text);
+			void BindTo(GUIItem* parent);
+			void UnBind(bool die = false);
+
+		protected:
+			void MoveHintText(SDL_Event* event);
+			std::u32string m_caption = U"";
+			std::u32string m_text = U"";
+
+			Text* hintCaption = nullptr;
+			Text* hintText = nullptr;
+
+			int m_pxSize = 1;
+			glm::uvec4 m_backgroundColor = {0, 0, 0, 0};
+			glm::uvec4 m_borderColor = {255, 255, 255, 255};
+			glm::uvec4 m_textColor = {223, 223, 223, 255};
+			bool m_showBorder = false;
+
+			std::unordered_map<EventTypes, func> parent_callbacks = {};
+			GUIItem* m_parent = nullptr;
+			Texture* m_backgroundImage = nullptr;
 		};
 	}
 }

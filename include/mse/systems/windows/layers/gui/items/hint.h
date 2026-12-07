@@ -28,15 +28,15 @@ namespace mse
 				bool border = false,
 				const glm::uvec4& borderColor = {255, 255, 255, 255});
 			void Init(Layer* layer,
-					GUIItem* parent,
-					const std::u32string& text,
-					const glm::ivec4& area,
-					const glm::uvec4& bgColor,
-					const glm::uvec4& textColor,
-					Texture* bgImage = nullptr,
-					int pxSize = 1,
-					bool border = false,
-					const glm::uvec4& borderColor = {255, 255, 255, 255});
+				GUIItem* parent,
+				const std::u32string& text,
+				const glm::ivec4& area,
+				const glm::uvec4& bgColor,
+				const glm::uvec4& textColor,
+				Texture* bgImage = nullptr,
+				int pxSize = 1,
+				bool border = false,
+				const glm::uvec4& borderColor = {255, 255, 255, 255});
 			virtual ~Hint();
 
 			// general GUIItem interface

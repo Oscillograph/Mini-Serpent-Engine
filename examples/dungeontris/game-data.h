@@ -26,6 +26,7 @@ namespace DTetris
         LoadTraits(gameDB);
         LoadDamageTypes(gameDB);
         LoadClasses(gameDB);
+        // TODO: split character set into categories by level
         LoadCharacters(gameDB);
 
         return gameDB;
