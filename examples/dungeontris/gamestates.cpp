@@ -282,6 +282,10 @@ bool CharacterCreatePageState::OnExit(bool pass_layer)
 
     int normalCount = 0;
     int normalSkipCount = 0;
+    if (game.levels.size() > 0)
+    {
+        game.levels.clear();
+    }
     for (size_t i = 1; i <= game.levels_max; ++i)
     {
         int characterID = 0;

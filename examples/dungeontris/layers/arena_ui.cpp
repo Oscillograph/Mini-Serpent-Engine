@@ -46,7 +46,7 @@ void ArenaUILayer::OnInit()
 	AddElement(new mse::gui::Text(
 		this,
 		game.npcCharacter.name,
-		{10, 100, 80, 10},
+		{10, 100, 88, 10},
 		{0, 0, 0, 255},
 		{255, 255, 255, 255}));
 
