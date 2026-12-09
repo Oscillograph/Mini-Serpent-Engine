@@ -274,10 +274,10 @@ bool CharacterCreatePageState::OnExit(bool pass_layer)
     // gsm.ChangeStateTo(DTetris::GamePages::ArenaSetup);
 
     // init levels;
-    int bossSkipCount = 0; // we don't count The Unnamed One
+    int bossSkipCount = 0;
     if (game.playerCharacter.main_class.type != DTetris::Classes::Cultist)
     {
-        bossSkipCount++;
+        bossSkipCount++; // we don't count The Unnamed One
     }
 
     int normalCount = 0;

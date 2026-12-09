@@ -275,7 +275,7 @@ void ArenaUILayer::OnInit()
 	mse::gui::Text* battleNumber = (mse::gui::Text*)(AddElement(new mse::gui::Text(
 		this,
 		U"",
-		{220, 215, 90, 10},
+		{210, 215, 100, 10},
 		{0, 0, 0, 255},
 		{255, 255, 255, 255})));
 	std::stringstream battleNumberContents;
