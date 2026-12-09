@@ -29,7 +29,7 @@ void WinnerUILayer::OnInit()
 		{0, 0, 0, 255},
 		{64, 255, 64, 255},
 		2));
-	if (game.battleCounter < 5)
+	if (game.battleCounter < (int)(game.levels_max))
 	{
 		AddElement(new mse::gui::Text(
 			this,

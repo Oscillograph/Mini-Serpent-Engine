@@ -1,3 +1,4 @@
+#include <utf8.h>
 #include <mse/core.h>
 #include <mse/utils/logger.h>
 
@@ -150,6 +151,7 @@ bool MainPageState::OnEnter(mse::Layer* pass_layer)
         layer = new MainMenuUILayer();
         mse::Renderer::GetActiveWindow()->GetLayerManager()->Attach(layer);
     }
+
     MSE_LOG("MainPageState OnEnter...done");
     return true;
 }
@@ -270,6 +272,40 @@ bool CharacterCreatePageState::OnExit(bool pass_layer)
     game.inputClass = DTetris::Classes::None;
 
     // gsm.ChangeStateTo(DTetris::GamePages::ArenaSetup);
+
+    // init levels;
+    int bossSkipCount = 0; // we don't count The Unnamed One
+    if (game.playerCharacter.main_class.type != DTetris::Classes::Cultist)
+    {
+        bossSkipCount++;
+    }
+
+    int normalCount = 0;
+    int normalSkipCount = 0;
+    for (size_t i = 1; i <= game.levels_max; ++i)
+    {
+        int characterID = 0;
+        if (i % 5 == 0)
+        {
+            characterID = std::rand() % (gameDB.characters_bosses.size() - bossSkipCount);
+            game.levels.push_back({
+                (int)i,
+                gameDB.characters_bosses[characterID]
+            });
+        } else {
+            if (gameDB.characters_normal_by_level.find(i) != gameDB.characters_normal_by_level.end())
+            {
+                normalCount += gameDB.characters_normal_by_level[i].size();
+            }
+
+            characterID = std::rand() % (normalCount - normalSkipCount);
+            game.levels.push_back({
+                (int)i,
+                gameDB.characters_normal[characterID]
+            });
+        }
+        MSE_TRACE("Level ", (int)i, ": ", utf8::utf32to8(game.levels.rbegin()->npcCharacter->name));
+    }
 
     if (!pass_layer)
     {
@@ -502,28 +538,12 @@ bool ArenaSetupPageState::OnEnter(mse::Layer* pass_layer)
     MSE_LOG("ArenaSetupPageState OnEnter...");
     
     // pick npc adversary
-    int npcCount = gameDB.characters.size();
+    int npcCount = 0;
     int npcSkipCount = 1; // we don't count The Unspoken One
-
-    for (int i = (gameDB.characters.size() - 2); i >= 0; --i)
-    {
-        if (gameDB.characters[i].level <= game.playerCharacter.level)
-        {
-            break;
-        } else {
-            npcSkipCount++;
-        }
-    }
-
     int pickedCharacter = 0;
-    if ((game.battleCounter == 4) && (game.playerCharacter.main_class.type == DTetris::Classes::Cultist))
-    {
-        pickedCharacter = (int)(gameDB.characters.size()-1);
-    } else {
-        pickedCharacter = std::rand() % (npcCount - npcSkipCount);
-    }
 
-    game.npcCharacter = gameDB.characters[pickedCharacter];
+    // game.battleCounter;
+    game.npcCharacter = *(game.levels[game.battleCounter].npcCharacter);
     
     printf("Next opponent (of %d) is %s! (%.2f, %.2f, %.2f, %.2f)\n",
            npcCount,

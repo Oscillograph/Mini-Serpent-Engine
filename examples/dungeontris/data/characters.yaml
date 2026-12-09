@@ -27,6 +27,18 @@
   sprite_head_area: [0, 0, 0, 0]
   sprite_head_special_area: [0, 0, 0, 0]
   weapon: 10
+- name: Гремлин
+  level: 1
+  race: 2
+  boss: false
+  stats_max: [15, 15, 1, 1, 1]
+  traits: []
+  drops: [2]
+  sprite_whole_area: [222, 95, 28, 63]
+  sprite_handle_area: [0, 0, 0, 0]
+  sprite_head_area: [0, 0, 0, 0]
+  sprite_head_special_area: [0, 0, 0, 0]
+  weapon: 10
 - name: Скелет
   level: 1
   race: 3
@@ -39,8 +51,20 @@
   sprite_head_area: [0, 0, 0, 0]
   sprite_head_special_area: [0, 0, 0, 0]
   weapon: 10
-- name: Слайм
+- name: Сатир
   level: 1
+  race: 3
+  boss: false
+  stats_max: [20, 20, 2, 2, 1]
+  traits: [5]
+  drops: [4]
+  sprite_whole_area: [257, 27, 33, 64]
+  sprite_handle_area: [0, 0, 0, 0]
+  sprite_head_area: [0, 0, 0, 0]
+  sprite_head_special_area: [0, 0, 0, 0]
+  weapon: 10
+- name: Слайм
+  level: 2
   race: 4
   boss: false
   stats_max: [18, 18, 3, 1, 2]
@@ -51,6 +75,42 @@
   sprite_head_area: [0, 0, 0, 0]
   sprite_head_special_area: [0, 0, 0, 0]
   weapon: 9
+- name: Мумия
+  level: 2
+  race: 3
+  boss: false
+  stats_max: [20, 20, 2, 2, 1]
+  traits: [5]
+  drops: [4]
+  sprite_whole_area: [257, 27, 33, 64]
+  sprite_handle_area: [0, 0, 0, 0]
+  sprite_head_area: [0, 0, 0, 0]
+  sprite_head_special_area: [0, 0, 0, 0]
+  weapon: 10
+- name: Рыцарь смерти
+  level: 2
+  race: 3
+  boss: false
+  stats_max: [20, 20, 2, 2, 1]
+  traits: [5]
+  drops: [4]
+  sprite_whole_area: [257, 27, 33, 64]
+  sprite_handle_area: [0, 0, 0, 0]
+  sprite_head_area: [0, 0, 0, 0]
+  sprite_head_special_area: [0, 0, 0, 0]
+  weapon: 10
+- name: Русалка
+  level: 2
+  race: 5
+  boss: false
+  stats_max: [16, 16, 1, 3, 1]
+  traits: [3]
+  drops: [3]
+  sprite_whole_area: [253, 99, 28, 54]
+  sprite_handle_area: [0, 0, 0, 0]
+  sprite_head_area: [0, 0, 0, 0]
+  sprite_head_special_area: [0, 0, 0, 0]
+  weapon: 11
 - name: Призрак
   level: 2
   race: 5
@@ -67,6 +127,66 @@
   level: 2
   race: 6
   boss: false
+  stats_max: [20, 20, 3, 1, 3]
+  traits: [6]
+  drops: [6]
+  sprite_whole_area: [200, 171, 30, 52]
+  sprite_handle_area: [0, 0, 0, 0]
+  sprite_head_area: [0, 0, 0, 0]
+  sprite_head_special_area: [0, 0, 0, 0]
+  weapon: 9
+- name: Рыцарь смерти
+  level: 3
+  race: 6
+  boss: false
+  stats_max: [20, 20, 3, 1, 3]
+  traits: [6]
+  drops: [6]
+  sprite_whole_area: [200, 171, 30, 52]
+  sprite_handle_area: [0, 0, 0, 0]
+  sprite_head_area: [0, 0, 0, 0]
+  sprite_head_special_area: [0, 0, 0, 0]
+  weapon: 9
+- name: Повелитель ночи
+  level: 3
+  race: 6
+  boss: false
+  stats_max: [20, 20, 3, 1, 3]
+  traits: [6]
+  drops: [6]
+  sprite_whole_area: [200, 171, 30, 52]
+  sprite_handle_area: [0, 0, 0, 0]
+  sprite_head_area: [0, 0, 0, 0]
+  sprite_head_special_area: [0, 0, 0, 0]
+  weapon: 9
+- name: Щупальца
+  level: 3
+  race: 6
+  boss: false
+  stats_max: [20, 20, 3, 1, 3]
+  traits: [6]
+  drops: [6]
+  sprite_whole_area: [200, 171, 30, 52]
+  sprite_handle_area: [0, 0, 0, 0]
+  sprite_head_area: [0, 0, 0, 0]
+  sprite_head_special_area: [0, 0, 0, 0]
+  weapon: 9
+- name: Водяной
+  level: 3
+  race: 6
+  boss: true
+  stats_max: [20, 20, 3, 1, 3]
+  traits: [6]
+  drops: [6]
+  sprite_whole_area: [200, 171, 30, 52]
+  sprite_handle_area: [0, 0, 0, 0]
+  sprite_head_area: [0, 0, 0, 0]
+  sprite_head_special_area: [0, 0, 0, 0]
+  weapon: 9
+- name: Лепрекон
+  level: 3
+  race: 6
+  boss: true
   stats_max: [20, 20, 3, 1, 3]
   traits: [6]
   drops: [6]

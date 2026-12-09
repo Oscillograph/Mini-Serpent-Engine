@@ -29,6 +29,18 @@ namespace DTetris
         // TODO: split character set into categories by level
         LoadCharacters(gameDB);
 
+        for (size_t i = 0; i < gameDB.characters.size(); ++i)
+        {
+            if (gameDB.characters[i].boss)
+            {
+                gameDB.characters_bosses_by_level[gameDB.characters[i].level].push_back(&(gameDB.characters[i]));
+                gameDB.characters_bosses.push_back(&(gameDB.characters[i]));
+            } else {
+                gameDB.characters_normal_by_level[gameDB.characters[i].level].push_back(&(gameDB.characters[i]));
+                gameDB.characters_normal.push_back(&(gameDB.characters[i]));
+            }
+        }
+
         return gameDB;
     }
     

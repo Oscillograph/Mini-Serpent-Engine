@@ -163,13 +163,6 @@ namespace DTetris
                 {
                     gamedb.characters[i].drop_list.push_back(gamedb.weapons[data[i]["drops"][j].as<int>()]);
                 }
-
-                gamedb.characters_by_level[gamedb.characters[i].level].push_back(&(gamedb.characters[i]));
-
-                if (gamedb.characters[i].boss)
-                {
-                    gamedb.characters_bosses.push_back(&(gamedb.characters[i]));
-                }
             }
 
             return true;

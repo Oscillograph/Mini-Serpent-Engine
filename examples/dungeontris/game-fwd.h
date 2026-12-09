@@ -308,8 +308,10 @@ namespace DTetris
         std::unordered_map<Classes, CharacterClass> classes = {};
         // std::unordered_map<int, Character> characters = {};
         std::vector<Character> characters = {};
-        std::map<size_t, std::vector<Character*>> characters_by_level = {};
+        std::map<size_t, std::vector<Character*>> characters_normal_by_level = {};
+        std::map<size_t, std::vector<Character*>> characters_bosses_by_level = {};
         std::vector<Character*> characters_bosses = {};
+        std::vector<Character*> characters_normal = {};
         int level_max = 0;
     };
 
@@ -401,6 +403,12 @@ namespace DTetris
         TetrisStates state = TetrisStates::None;
         TetrisMoveDirection moveDirection = TetrisMoveDirection::Down;
     };
+
+    struct GameLevel
+    {
+        int value = 0;
+        Character* npcCharacter;
+    };
     
     // various game data for everything
     struct Game
@@ -410,6 +418,8 @@ namespace DTetris
         bool gamePageHasToChange = false;
         GamePages gamePageFrom = GamePages::None;
         GamePages gamePageTo = GamePages::None;
+        std::vector<GameLevel> levels = {};
+        size_t levels_max = 10;
         
         MessageLog UILogger;
         
