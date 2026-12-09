@@ -99,6 +99,7 @@ App::App() : mse::Application()
 
 	// create a custom cursor
 	mse::Resource* spriteList = mse::ResourceManager::UseTexture("data/img/screen-images.png", m_window, {0, 0, 0});
+	mse::Resource* characterSpriteList = mse::ResourceManager::UseTexture("data/img/characters.png", m_window, {0, 0, 0});
 	glm::uvec4 spriteListRect = {109, 22, 32, 32};
 	m_Cursor = mse::ResourceManager::CreateCursor(m_window, 0, 0, spriteList, spriteListRect, {0, 0, 0});
 	mse::Cursor* cursorObj = (mse::Cursor*)(m_Cursor->data);

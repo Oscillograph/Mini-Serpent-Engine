@@ -40,7 +40,7 @@ void ArenaUILayer::OnInit()
 
 		src = game.npcCharacter.sprite_whole_area;
 
-		AddElement(new mse::gui::Image(this, {40, 90 - src.w, src.z, src.w}, "./data/img/screen-images.png", src, {0, 0, 0, 255}));
+		AddElement(new mse::gui::Image(this, {40, 90 - src.w, src.z, src.w}, "./data/img/characters.png", src, {0, 0, 0, 255}));
 	}
 
 	AddElement(new mse::gui::Text(
@@ -279,7 +279,7 @@ void ArenaUILayer::OnInit()
 		{0, 0, 0, 255},
 		{255, 255, 255, 255})));
 	std::stringstream battleNumberContents;
-	battleNumberContents << "Битва " << (game.battleCounter + 1) << " из 5";
+	battleNumberContents << "Битва " << (game.battleCounter + 1) << " из " << game.levels_max;
 	battleNumber->ChangeText(utf8::utf8to32(battleNumberContents.str()));
 	battleNumberContents.str("");
 	battleNumberContents.clear();
