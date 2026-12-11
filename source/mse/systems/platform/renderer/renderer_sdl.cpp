@@ -838,11 +838,85 @@ namespace mse
 					if (symbolId != std::u32string::npos)
 					{
 						// Correct coordinates of the "cursor"
-						if (curX >= (tempRect.x + tempRect.w - 2*(int)font->fontClip.w*pxSize)){
-							currentRow++;
-							j = 0;
-							correctX = 0;
+						// if the word is too big
+						long long unsigned int symbolId2 = 0;
+						std::size_t spacePosition = 0;
+						bool foundSpace = false;
+						int correctX2 = 0;
+						for (spacePosition = 0; !foundSpace; ++spacePosition)
+						{
+							if (i + spacePosition < text.size())
+							{
+								symbolId2 = font->alphabet[alphabetId].find(text[i + spacePosition]);
+								// MSE_TRACE("symbolId2: ", (int)symbolId2);
+								if (symbolId2 != std::u32string::npos)
+								{
+									if (symbolId2 == (font->alphabetSize - 1))
+									{
+										// found space
+										--spacePosition;
+										foundSpace = true;
+									} else {
+										// found a line break
+										if (symbolId2 == font->alphabetSize)
+										{
+											foundSpace = false;
+											break;
+										}
+										// correct position of the next symbol
+										uint32_t blackPixelsCount = 0;
+										uint32_t symbolRightEdge = (symbolId2 + 1)*(font->fontClip.w * font->fontClip.z);
+										bool blackPixelsFound = false;
+										int correctX2Symbol = font->fontClip.w;
+										for (int s = 1; (s < (int)font->fontClip.w) && (s < 3) && (!blackPixelsFound); ++s)
+										{
+											for (int k = 0; k < (int)font->fontClip.z; ++k)
+											{
+												blackPixelsCount += font->symbols8bitTable[alphabetId][symbolRightEdge - k * font->fontClip.w - s];
+											}
+
+											if (blackPixelsCount == 0)
+											{
+												correctX2Symbol--;
+											} else {
+												blackPixelsFound = true;
+											}
+										}
+										// MSE_TRACE("CorrectX2 (start): ", correctX2);
+										correctX2 += correctX2Symbol*pxSize;
+										// MSE_TRACE("CorrectX2   (end): ", correctX2);
+
+										foundSpace = false;
+									}
+									// MSE_TRACE("Text: ", i + spacePosition, " of ", text.size(), ". Found space: ", (int)foundSpace);
+								} else {
+									// for some reason we got symbolId2 == -1
+									foundSpace = false;
+									break;
+								}
+							} else {
+								// the end of the text found
+								foundSpace = false;
+								break;
+							}
 						}
+						if (foundSpace)
+						{
+							if ((curX + correctX2) >= (tempRect.x + tempRect.w - 2*(int)font->fontClip.w*pxSize))
+							{
+								currentRow++;
+								j = 0;
+								correctX = 0;
+							}
+						} else {
+							// if we're already out of bounds
+							if (curX >= (tempRect.x + tempRect.w - 2*(int)font->fontClip.w*pxSize)){
+								currentRow++;
+								j = 0;
+								correctX = 0;
+							}
+						}
+
 						correctY = currentRow*(font->fontClip.w + interval)*pxSize;
 
 						uint32_t symbolLeftEdge = symbolId*(font->fontClip.w * font->fontClip.z);

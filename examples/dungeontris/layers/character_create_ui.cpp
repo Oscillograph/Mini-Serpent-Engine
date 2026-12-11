@@ -368,7 +368,7 @@ void CharacterCreateUILayer::UpdateClassTips()
 	DTetris::Classes characterClass = game.inputClass;
 
 	strstream <<
-	"Подсказки:  \n";
+	"Подсказки:  \n\n";
 
 	strstream << utf8::utf32to8(gameDB.classes[characterClass].tips);
 
