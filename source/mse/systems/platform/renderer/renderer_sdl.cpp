@@ -832,6 +832,7 @@ namespace mse
 					currentRow++;
 					j = 0; // reset the index inside a line
 					correctX = 0;
+					curX = 0;
 					symbolId = 0;
 					alphabetId = 0;
 				} else {
