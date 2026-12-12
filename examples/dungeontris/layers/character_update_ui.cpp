@@ -137,10 +137,10 @@ void CharacterUpdateUILayer::OnInit()
 	std::stringstream strstream; // buffer to add numbers
 	strstream <<
 	"Уровень:" <<
-	"\nЗдоровье:  " <<
-	"\nСила:      " <<
-	"\nЛовкость:  " <<
-	"\nВыносливость: ";
+	"\nЗдоровье:" <<
+	"\nСила:" <<
+	"\nЛовкость:" <<
+	"\nВыносливость:";
 
 	stats = utf8::utf8to32(strstream.str());
 	classStatsTextBox->ChangeText(stats);

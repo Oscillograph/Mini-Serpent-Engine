@@ -336,10 +336,10 @@ void CharacterCreateUILayer::UpdateClassStats()
 	end = gameDB.classes[characterClass].endurance;
 
 	strstream <<
-	"Здоровье:  " <<
-	"\nСила:      " <<
-	"\nЛовкость:  " <<
-	"\nВыносливость: " <<
+	"Здоровье:" <<
+	"\nСила:" <<
+	"\nЛовкость:" <<
+	"\nВыносливость:" <<
 	"\nПерк:\n";
 
 	stats = utf8::utf8to32(strstream.str());

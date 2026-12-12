@@ -867,29 +867,6 @@ namespace mse
 										break;
 									}
 
-									// correct position of the next symbol
-									uint32_t blackPixelsCount = 0;
-									uint32_t symbolRightEdge = (symbolId2 + 1)*(font->fontClip.w * font->fontClip.z);
-									bool blackPixelsFound = false;
-									int correctX2Symbol = font->fontClip.w;
-									for (int s = 1; (s < (int)font->fontClip.w) && (s < 3) && (!blackPixelsFound); ++s)
-									{
-										for (int k = 0; k < (int)font->fontClip.z; ++k)
-										{
-											blackPixelsCount += font->symbols8bitTable[alphabetId][symbolRightEdge - k * font->fontClip.w - s];
-										}
-
-										if (blackPixelsCount == 0)
-										{
-											correctX2Symbol--;
-										} else {
-											blackPixelsFound = true;
-										}
-									}
-									// MSE_TRACE("CorrectX2 (start): ", correctX2);
-									correctX2 += correctX2Symbol*pxSize;
-									// MSE_TRACE("CorrectX2   (end): ", correctX2);
-
 									wordIsMeasured = false;
 									// MSE_TRACE("Text: ", i + spacePosition, " of ", text.size(), ". Found space: ", (int)wordIsMeasured);
 								} else {
@@ -900,9 +877,41 @@ namespace mse
 							} else {
 								// the end of the text found
 								wordIsMeasured = false;
+							}
+
+							if (!wordIsMeasured)
+							{
+								// correct position of the next symbol
+								uint32_t blackPixelsCount = 0;
+								uint32_t symbolRightEdge = (symbolId2 + 1)*(font->fontClip.w * font->fontClip.z);
+								bool blackPixelsFound = false;
+								int correctX2Symbol = font->fontClip.w;
+								for (int s = 1; (s < (int)font->fontClip.w) && (s < 3) && (!blackPixelsFound); ++s)
+								{
+									for (int k = 0; k < (int)font->fontClip.z; ++k)
+									{
+										blackPixelsCount += font->symbols8bitTable[alphabetId][symbolRightEdge - k * font->fontClip.w - s];
+									}
+
+									if (blackPixelsCount == 0)
+									{
+										correctX2Symbol--;
+									} else {
+										blackPixelsFound = true;
+									}
+								}
+								// MSE_TRACE("CorrectX2 (start): ", correctX2);
+								correctX2 += correctX2Symbol*pxSize;
+								// MSE_TRACE("CorrectX2   (end): ", correctX2);
+							}
+
+							// no more text to process
+							if (i + spacePosition >= text.size())
+							{
 								break;
 							}
 						}
+
 						if (wordIsMeasured)
 						{
 							// if the word is too big for the space left
