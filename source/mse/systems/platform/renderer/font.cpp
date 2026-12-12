@@ -17,9 +17,9 @@ namespace mse
 	// Bitmap
 	FontBitmap::FontBitmap(const std::string& path, void* renderer) : Font()
 	{
-		size_t alphabetSize = 95;
-		alphabetEn = U"`1234567890-=qwertyuiop[]\\asdfghjkl;'zxcvbnm,./~!@#$%^&*()_+QWERTYUIOP{}|ASDFGHJKL:\"ZXCVBNM<>? \n"; //95
-		alphabetRu = U"ё1234567890-=йцукенгшщзхъ\\фывапролджэячсмитьбю.Ё!\"№;%:?*()_+ЙЦУКЕНГШЩЗХЪ/ФЫВАПРОЛДЖЭЯЧСМИТЬБЮ, \n"; //95
+		size_t alphabetSize = 95; // we don't count new line symbol but keep in mind it exists as alphabet[alphabetSize] element
+		alphabetEn = U"`1234567890-=qwertyuiop[]\\asdfghjkl;'zxcvbnm,./~!@#$%^&*()_+QWERTYUIOP{}|ASDFGHJKL:\"ZXCVBNM<>? \n"; //96 elements
+		alphabetRu = U"ё1234567890-=йцукенгшщзхъ\\фывапролджэячсмитьбю.Ё!\"№;%:?*()_+ЙЦУКЕНГШЩЗХЪ/ФЫВАПРОЛДЖЭЯЧСМИТЬБЮ, \n"; //96 elements
 		alphabet.push_back(alphabetEn);
 		alphabet.push_back(alphabetRu);
 		
