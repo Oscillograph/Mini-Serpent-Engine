@@ -340,7 +340,7 @@ void CharacterCreateUILayer::UpdateClassStats()
 	"\nСила:" <<
 	"\nЛовкость:" <<
 	"\nВыносливость:" <<
-	"\nПерк:\n";
+	"\n\nПерк:";
 
 	stats = utf8::utf8to32(strstream.str());
 	classStatsTextBox->ChangeText(stats);
