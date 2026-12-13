@@ -1,3 +1,4 @@
+#include "mse/utils/logger.h"
 #include <utf8/cpp17.h>
 #include <mse/systems/windows/window.h>
 #include <mse/systems/windows/window_manager.h>
@@ -406,7 +407,8 @@ namespace mse
 			const glm::ivec4& area,
 			const glm::uvec4& bgColor,
 			const glm::uvec4& textColor,
-			Texture* bgImage, int pxSize,
+			Texture* bgImage,
+			int pxSize,
 			bool border,
 			const glm::uvec4& borderColor)
 		{
@@ -423,6 +425,7 @@ namespace mse
 			m_borderColor = borderColor;
 			m_textColor = textColor;
 			m_showBorder = border;
+			isVisible = false;
 
 			layerMask.resize(area.z * layerArea.w);
 			for (size_t x = 0; x < (size_t)layerArea.z; ++x)
@@ -437,8 +440,8 @@ namespace mse
 			m_hintTexture = ResourceManager::CreateTexture(
 				windowUser,
 				windowUser->GetRenderer()->GetActiveRenderer(),
-				layerArea.w,
 				layerArea.z,
+				layerArea.w,
 				0,
 				32,
 				{0, 0, 0, 0}
@@ -505,49 +508,53 @@ namespace mse
 		{
 			if (m_hintTexture)
 			{
+				m_caption = caption;
+				m_text = text;
+
 				windowUser->GetRenderer()->SurfaceDrawRectFilled(
 					(Texture*)m_hintTexture->data,
 					{
-						layerArea.x,
-						layerArea.y,
-						layerArea.w,
-						layerArea.z
+						0,
+						0,
+						layerArea.z,
+						layerArea.w
 					},
 					{
-						static_cast<Uint8>(m_borderColor.x),
-						static_cast<Uint8>(m_borderColor.y),
-						static_cast<Uint8>(m_borderColor.w),
-						static_cast<Uint8>(m_borderColor.z)
+						(Uint8)m_borderColor.x,
+						(Uint8)m_borderColor.y,
+						(Uint8)m_borderColor.z,
+						(Uint8)m_borderColor.w
 					}
 				);
 
 				windowUser->GetRenderer()->SurfaceDrawRectFilled(
 					(Texture*)m_hintTexture->data,
 					{
-						layerArea.x + m_pxSize,
-						layerArea.y + m_pxSize,
-						layerArea.w - 2*m_pxSize,
-						layerArea.z - 2*m_pxSize
+						m_pxSize,
+						m_pxSize,
+						layerArea.z - 2*m_pxSize,
+						layerArea.w - 2*m_pxSize
 					},
 					{
-						static_cast<Uint8>(m_backgroundColor.x),
-						static_cast<Uint8>(m_backgroundColor.y),
-						static_cast<Uint8>(m_backgroundColor.w),
-						static_cast<Uint8>(m_backgroundColor.z)
+						(Uint8)m_backgroundColor.x,
+						(Uint8)m_backgroundColor.y,
+						(Uint8)m_backgroundColor.z,
+						(Uint8)m_backgroundColor.w
 					}
 				);
 
 				mse::Resource* bmpFont = mse::ResourceManager::UseResource(
-					mse::ResourceType::FontBitmap, "./data/fonts/my8bit2.bmp",
+					mse::ResourceType::FontBitmap,
+					"./data/fonts/my8bit2.bmp",
 					parentLayer->GetWindow()
 				);
 				windowUser->GetRenderer()->SurfaceDrawText(
 					(Texture*)m_hintTexture->data,
 					{
-						layerArea.x + 2*m_pxSize,
-						layerArea.y + 2*m_pxSize,
-						layerArea.w - 4*m_pxSize,
-						10*m_pxSize - 4*m_pxSize
+						2*m_pxSize,
+						2*m_pxSize,
+						layerArea.z - 4*m_pxSize,
+						10*m_pxSize
 					},
 					m_pxSize,
 					m_caption,
@@ -556,7 +563,7 @@ namespace mse
 						m_textColor.x,
 						m_textColor.y,
 						0,
-						m_textColor.z
+						m_textColor.w
 					},
 					0
 				);
@@ -564,10 +571,10 @@ namespace mse
 				windowUser->GetRenderer()->SurfaceDrawText(
 					(Texture*)m_hintTexture->data,
 					{
-						layerArea.x + 2*m_pxSize,
-						layerArea.y + 10*m_pxSize + 2*m_pxSize,
-						layerArea.w - 4*m_pxSize,
-						layerArea.z - 10*m_pxSize - 4*m_pxSize
+						2*m_pxSize,
+						10*m_pxSize + 2*m_pxSize,
+						layerArea.z - 4*m_pxSize,
+						layerArea.w - 10*m_pxSize - 4*m_pxSize
 					},
 					m_pxSize,
 					m_text,
@@ -575,6 +582,11 @@ namespace mse
 					m_textColor,
 					0
 				);
+
+				MSE_TRACE("Hint Caption: ", utf8::utf32to8(m_caption));
+				MSE_TRACE("Hint Text: ", utf8::utf32to8(m_text));
+
+				((Texture*)(m_hintTexture->data))->Update();
 			} else {
 				MSE_LOG("Hint: no hintText initialized.");
 			}
@@ -607,9 +619,9 @@ namespace mse
 				{
 					MoveHintText(event);
 
-					if (!this->isVisible)
+					if (!isVisible)
 					{
-						this->isVisible = true;
+						isVisible = true;
 					}
 
 					if (parent_callbacks.find(mse::EventTypes::GUIItemMouseOver) != parent_callbacks.end())
@@ -622,9 +634,9 @@ namespace mse
 				{
 					MoveHintText(event);
 
-					if (!this->isVisible)
+					if (!isVisible)
 					{
-						this->isVisible = true;
+						isVisible = true;
 					}
 
 					if (parent_callbacks.find(mse::EventTypes::GUIItemMouseMove) != parent_callbacks.end())
@@ -637,9 +649,9 @@ namespace mse
 				{
 					MoveHintText(event);
 
-					if (this->isVisible)
+					if (isVisible)
 					{
-						this->isVisible = false;
+						isVisible = false;
 					}
 
 					if (parent_callbacks.find(mse::EventTypes::GUIItemMouseOut) != parent_callbacks.end())

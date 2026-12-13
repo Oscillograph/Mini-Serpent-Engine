@@ -214,6 +214,7 @@ void CharacterUpdateUILayer::OnInit()
 			}
 
 			game.traitSlot = DTetris::TraitSlot::A;
+			slotAHint->isVisible = false;
 			gsm.ChangeStateTo(DTetris::GamePages::Shop, this);
 		}
 	};
@@ -241,6 +242,7 @@ void CharacterUpdateUILayer::OnInit()
 		{
 			game.shopType = DTetris::ShopTypes::Traits;
 			game.traitSlot = DTetris::TraitSlot::B;
+			slotBHint->isVisible = false;
 			gsm.ChangeStateTo(DTetris::GamePages::Shop, this);
 		}
 	};
@@ -267,6 +269,7 @@ void CharacterUpdateUILayer::OnInit()
 		{
 			game.shopType = DTetris::ShopTypes::Traits;
 			game.traitSlot = DTetris::TraitSlot::C;
+			slotCHint->isVisible = false;
 			gsm.ChangeStateTo(DTetris::GamePages::Shop, this);
 		}
 	};
@@ -356,14 +359,12 @@ void CharacterUpdateUILayer::OnUpdate(mse::TimeType t)
 				gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::A]].name,
 				gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::A]].description
 			);
-			slotAHint->isVisible = true;
 		} else {
 			slotAImage->ChangeSourceArea(gameDB.weapons[game.playerCharacter.weapon.id].sourceButtonArea);
 			slotAHint->ChangeText(
 				game.playerCharacter.weapon.name,
-				U""
+				game.playerCharacter.weapon.description
 			);
-			slotAHint->isVisible = false;
 		}
 
 		slotBImage->ChangeSourceArea(gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::B]].sprite_area);
