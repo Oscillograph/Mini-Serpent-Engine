@@ -1,3 +1,4 @@
+#include "dungeontris/gui.h"
 #include "mse/systems/platform/events/events.h"
 #include "mse/systems/windows/layers/gui/items/button.h"
 #include "mse/systems/windows/layers/gui/items/image.h"
@@ -290,29 +291,11 @@ void CharacterUpdateUILayer::OnInit()
 
 
 	// hints
-	slotAHint = (mse::gui::Hint*)AddElement(
-		new mse::gui::Hint(
+	slotAHint = (mse::gui::HintWithCaption*)AddElement(
+		new mse::gui::HintWithCaption(
 			this,
 			slotABtn,
 			U"",
-			{0, 0, 200, 30},
-			{32, 32, 32, 196},
-			{218, 218, 255, 255},
-			nullptr,
-			1,
-			true,
-			{255, 255, 255, 255}
-		));
-	if (game.playerCharacter.main_class.type == DTetris::Classes::Monk)
-	{
-		slotAHint->isVisible = true;
-	} else {
-		slotAHint->isVisible = false;
-	}
-	slotBHint = (mse::gui::Hint*)AddElement(
-		new mse::gui::Hint(
-			this,
-			slotBBtn,
 			U"",
 			{0, 0, 200, 30},
 			{32, 32, 32, 196},
@@ -322,10 +305,31 @@ void CharacterUpdateUILayer::OnInit()
 			true,
 			{255, 255, 255, 255}
 		));
-	slotCHint = (mse::gui::Hint*)AddElement(
-		new mse::gui::Hint(
+	// if (game.playerCharacter.main_class.type == DTetris::Classes::Monk)
+	// {
+	// 	slotAHint->isVisible = true;
+	// } else {
+	// 	slotAHint->isVisible = false;
+	// }
+	slotBHint = (mse::gui::HintWithCaption*)AddElement(
+		new mse::gui::HintWithCaption(
+			this,
+			slotBBtn,
+			U"",
+			U"",
+			{0, 0, 200, 30},
+			{32, 32, 32, 196},
+			{218, 218, 255, 255},
+			nullptr,
+			1,
+			true,
+			{255, 255, 255, 255}
+		));
+	slotCHint = (mse::gui::HintWithCaption*)AddElement(
+		new mse::gui::HintWithCaption(
 			this,
 			slotCBtn,
+			U"",
 			U"",
 			{0, 0, 200, 30},
 			{32, 32, 32, 196},
@@ -348,19 +352,31 @@ void CharacterUpdateUILayer::OnUpdate(mse::TimeType t)
 		if (game.playerCharacter.main_class.type == DTetris::Classes::Monk)
 		{
 			slotAImage->ChangeSourceArea(gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::A]].sprite_area);
-			slotAHint->ChangeText(gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::A]].description);
+			slotAHint->ChangeText(
+				gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::A]].name,
+				gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::A]].description
+			);
 			slotAHint->isVisible = true;
 		} else {
 			slotAImage->ChangeSourceArea(gameDB.weapons[game.playerCharacter.weapon.id].sourceButtonArea);
-			slotAHint->ChangeText(game.playerCharacter.weapon.name);
+			slotAHint->ChangeText(
+				game.playerCharacter.weapon.name,
+				U""
+			);
 			slotAHint->isVisible = false;
 		}
 
 		slotBImage->ChangeSourceArea(gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::B]].sprite_area);
-		slotBHint->ChangeText(gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::B]].description);
+		slotBHint->ChangeText(
+			gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::B]].name,
+			gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::B]].description
+		);
 
 		slotCImage->ChangeSourceArea(gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::C]].sprite_area);
-		slotCHint->ChangeText(gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::C]].description);
+		slotCHint->ChangeText(
+			gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::C]].name,
+			gameDB.traits[game.playerCharacter.traits[(size_t)DTetris::TraitSlot::C]].description
+		);
 
 		UpdateCharacterStatsBox();
 

@@ -183,6 +183,7 @@ namespace DTetris
 
     struct Weapon : Item
     {
+        std::u32string description;
         size_t id = 0;
         int damage = 0;
         DamageType type = DamageType::None;

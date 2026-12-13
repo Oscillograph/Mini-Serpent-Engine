@@ -183,6 +183,7 @@ namespace DTetris
             {
                 if (!data[i]["id"] ||
                     !data[i]["name"] ||
+                    !data[i]["description"] ||
                     !data[i]["damage"] ||
                     !data[i]["damage_type"] ||
                     !data[i]["sprite_type"] ||
@@ -197,6 +198,7 @@ namespace DTetris
                 gamedb.weapons[i] =
                 {
                     {utf8::utf8to32(data[i]["name"].as<std::string>())},
+                    {utf8::utf8to32(data[i]["description"].as<std::string>())},
                     data[i]["id"].as<size_t>(),
                     data[i]["damage"].as<int>(),
                     data[i]["damage_type"].as<DamageType>(),

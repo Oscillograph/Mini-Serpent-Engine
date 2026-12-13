@@ -51,7 +51,7 @@ public:
     virtual void OnInit() override;
     virtual void OnUpdate(mse::TimeType t = 0) override;
     
-    mse::gui::Hint* classTraitHint = nullptr;
+    mse::gui::HintWithCaption* classTraitHint = nullptr;
 
     mse::gui::Image* classAvatarPreviewImage = nullptr;
 
@@ -108,9 +108,9 @@ public:
     mse::gui::Button* slotABtn = nullptr;
     mse::gui::Button* slotBBtn = nullptr;
     mse::gui::Button* slotCBtn = nullptr;
-    mse::gui::Hint* slotAHint = nullptr;
-    mse::gui::Hint* slotBHint = nullptr;
-    mse::gui::Hint* slotCHint = nullptr;
+    mse::gui::HintWithCaption* slotAHint = nullptr;
+    mse::gui::HintWithCaption* slotBHint = nullptr;
+    mse::gui::HintWithCaption* slotCHint = nullptr;
     mse::gui::Button* levelUpBtn = nullptr;
 
     mse::gui::Image* characterImage = nullptr;
@@ -156,6 +156,7 @@ public:
     mse::gui::Button* closeBtn = nullptr;
 
     std::vector<mse::gui::StoreItem*> weaponsGUIElements = {};
+    std::vector<mse::gui::HintWithCaption*> weaponsHintsGUIElements = {};
 };
 
 void PickTrait(DTetris::Traits trait, mse::Layer* layer = nullptr);
@@ -173,7 +174,7 @@ public:
     mse::gui::Button* closeBtn = nullptr;
 
     std::vector<mse::gui::StoreItem*> traitsGUIElements = {};
-    std::vector<mse::gui::Hint*> traitsHintsGUIElements = {};
+    std::vector<mse::gui::HintWithCaption*> traitsHintsGUIElements = {};
 };
 
 class WinnerUILayer : public mse::Layer

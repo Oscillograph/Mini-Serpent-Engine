@@ -434,6 +434,16 @@ namespace mse
 			}
 
 			// init texture and draw upon it
+			m_hintTexture = ResourceManager::CreateTexture(
+				windowUser,
+				windowUser->GetRenderer()->GetActiveRenderer(),
+				layerArea.w,
+				layerArea.z,
+				0,
+				32,
+				{0, 0, 0, 0}
+			);
+			ChangeText(m_caption, m_text);
 
 			// bind
 			BindTo(parent);
@@ -457,11 +467,8 @@ namespace mse
 		{
 			UnBind(true);
 
-			delete hintCaption;
-			hintCaption = nullptr;
-
-			delete hintText;
-			hintText = nullptr;
+			ResourceManager::DropResource(m_hintTexture, windowUser);
+			m_hintTexture = nullptr;
 
 			if (m_texture)
 			{
@@ -473,35 +480,18 @@ namespace mse
 		// general GUIItem interface
 		void HintWithCaption::Display()
 		{
-			if (isEnabled && isVisible && hintCaption && hintText)
+			if (isEnabled && isVisible && m_hintTexture)
 			{
-				if (hintCaption->isVisible)
-				{
-					SDL_FRect destRect = {
-						(float)layerArea.x / WindowManager::GetCurrentWindow()->GetPrefs().width,
-						(float)layerArea.y / WindowManager::GetCurrentWindow()->GetPrefs().height,
-						(float)layerArea.z / WindowManager::GetCurrentWindow()->GetPrefs().width,
-						(float)layerArea.w / WindowManager::GetCurrentWindow()->GetPrefs().height,
-					};
+				SDL_FRect destRect = {
+					(float)layerArea.x / WindowManager::GetCurrentWindow()->GetPrefs().width,
+					(float)layerArea.y / WindowManager::GetCurrentWindow()->GetPrefs().height,
+					(float)layerArea.z / WindowManager::GetCurrentWindow()->GetPrefs().width,
+					(float)layerArea.w / WindowManager::GetCurrentWindow()->GetPrefs().height,
+				};
 
-					SDL_Rect srcRect = {0, 0, layerArea.z, layerArea.w};
+				SDL_Rect srcRect = {0, 0, layerArea.z, layerArea.w};
 
-					Renderer::DrawTexture((Texture*)(hintText->GetTexture()->data), &destRect, &srcRect);
-				}
-
-				if (hintText->isVisible)
-				{
-					SDL_FRect destRect = {
-						(float)layerArea.x / WindowManager::GetCurrentWindow()->GetPrefs().width,
-						(float)layerArea.y / WindowManager::GetCurrentWindow()->GetPrefs().height,
-						(float)layerArea.z / WindowManager::GetCurrentWindow()->GetPrefs().width,
-						(float)layerArea.w / WindowManager::GetCurrentWindow()->GetPrefs().height,
-					};
-
-					SDL_Rect srcRect = {0, 0, layerArea.z, layerArea.w};
-
-					Renderer::DrawTexture((Texture*)(hintText->GetTexture()->data), &destRect, &srcRect);
-				}
+				Renderer::DrawTexture((Texture*)(m_hintTexture->data), &destRect, &srcRect);
 			}
 		}
 
@@ -511,11 +501,80 @@ namespace mse
 		}
 
 		// unique Hint interface
-		void HintWithCaption::ChangeText(const std::u32string& text)
+		void HintWithCaption::ChangeText(const std::u32string& caption, const std::u32string& text)
 		{
-			if (hintText)
+			if (m_hintTexture)
 			{
-				hintText->ChangeText(text);
+				windowUser->GetRenderer()->SurfaceDrawRectFilled(
+					(Texture*)m_hintTexture->data,
+					{
+						layerArea.x,
+						layerArea.y,
+						layerArea.w,
+						layerArea.z
+					},
+					{
+						static_cast<Uint8>(m_borderColor.x),
+						static_cast<Uint8>(m_borderColor.y),
+						static_cast<Uint8>(m_borderColor.w),
+						static_cast<Uint8>(m_borderColor.z)
+					}
+				);
+
+				windowUser->GetRenderer()->SurfaceDrawRectFilled(
+					(Texture*)m_hintTexture->data,
+					{
+						layerArea.x + m_pxSize,
+						layerArea.y + m_pxSize,
+						layerArea.w - 2*m_pxSize,
+						layerArea.z - 2*m_pxSize
+					},
+					{
+						static_cast<Uint8>(m_backgroundColor.x),
+						static_cast<Uint8>(m_backgroundColor.y),
+						static_cast<Uint8>(m_backgroundColor.w),
+						static_cast<Uint8>(m_backgroundColor.z)
+					}
+				);
+
+				mse::Resource* bmpFont = mse::ResourceManager::UseResource(
+					mse::ResourceType::FontBitmap, "./data/fonts/my8bit2.bmp",
+					parentLayer->GetWindow()
+				);
+				windowUser->GetRenderer()->SurfaceDrawText(
+					(Texture*)m_hintTexture->data,
+					{
+						layerArea.x + 2*m_pxSize,
+						layerArea.y + 2*m_pxSize,
+						layerArea.w - 4*m_pxSize,
+						10*m_pxSize - 4*m_pxSize
+					},
+					m_pxSize,
+					m_caption,
+					bmpFont,
+					{
+						m_textColor.x,
+						m_textColor.y,
+						0,
+						m_textColor.z
+					},
+					0
+				);
+
+				windowUser->GetRenderer()->SurfaceDrawText(
+					(Texture*)m_hintTexture->data,
+					{
+						layerArea.x + 2*m_pxSize,
+						layerArea.y + 10*m_pxSize + 2*m_pxSize,
+						layerArea.w - 4*m_pxSize,
+						layerArea.z - 10*m_pxSize - 4*m_pxSize
+					},
+					m_pxSize,
+					m_text,
+					bmpFont,
+					m_textColor,
+					0
+				);
 			} else {
 				MSE_LOG("Hint: no hintText initialized.");
 			}
@@ -548,9 +607,9 @@ namespace mse
 				{
 					MoveHintText(event);
 
-					if (!hintText->isVisible)
+					if (!this->isVisible)
 					{
-						hintText->isVisible = true;
+						this->isVisible = true;
 					}
 
 					if (parent_callbacks.find(mse::EventTypes::GUIItemMouseOver) != parent_callbacks.end())
@@ -563,9 +622,9 @@ namespace mse
 				{
 					MoveHintText(event);
 
-					if (!hintText->isVisible)
+					if (!this->isVisible)
 					{
-						hintText->isVisible = true;
+						this->isVisible = true;
 					}
 
 					if (parent_callbacks.find(mse::EventTypes::GUIItemMouseMove) != parent_callbacks.end())
@@ -578,9 +637,9 @@ namespace mse
 				{
 					MoveHintText(event);
 
-					if (hintText->isVisible)
+					if (this->isVisible)
 					{
-						hintText->isVisible = false;
+						this->isVisible = false;
 					}
 
 					if (parent_callbacks.find(mse::EventTypes::GUIItemMouseOut) != parent_callbacks.end())
@@ -624,31 +683,29 @@ namespace mse
 				(int)roundf(event->motion.y / windowUser->GetScale().y)
 			};
 
-			if (windowUser->GetPrefs().width > correctMousePos.x + hintText->layerArea.z + 2)
+			if (windowUser->GetPrefs().width > correctMousePos.x + layerArea.z + 2)
 			{
-				hintText->layerArea.x = correctMousePos.x + 2;
+				layerArea.x = correctMousePos.x + 2;
 			} else {
-				hintText->layerArea.x = correctMousePos.x - hintText->layerArea.z - 2;
+				layerArea.x = correctMousePos.x - layerArea.z - 2;
 			}
 
-			if (hintText->layerArea.x < 0)
+			if (layerArea.x < 0)
 			{
-				hintText->layerArea.x = 0;
+				layerArea.x = 0;
 			}
-			layerArea.x = hintText->layerArea.x;
 
-			if (windowUser->GetPrefs().height > correctMousePos.y + hintText->layerArea.w + 2)
+			if (windowUser->GetPrefs().height > correctMousePos.y + layerArea.w + 2)
 			{
-				hintText->layerArea.y = correctMousePos.y + 2;
+				layerArea.y = correctMousePos.y + 2;
 			} else {
-				hintText->layerArea.y = correctMousePos.y - hintText->layerArea.w - 2;
+				layerArea.y = correctMousePos.y - layerArea.w - 2;
 			}
 
-			if (hintText->layerArea.y < 0)
+			if (layerArea.y < 0)
 			{
-				hintText->layerArea.y = 0;
+				layerArea.y = 0;
 			}
-			layerArea.y = hintText->layerArea.y;
 		}
 	}
 }

@@ -1,3 +1,4 @@
+#include "dungeontris/gui.h"
 #include "mse/utils/logger.h"
 #include <mse/systems/platform/events/events.h>
 #include <mse/systems/windows/layers/gui/items/checkbox.h>
@@ -298,10 +299,11 @@ void CharacterCreateUILayer::OnInit()
 			{255, 255, 255, 255})));
 	hintText7->BindTo(hardcoreTetrisModText);
 
-	classTraitHint = (mse::gui::Hint*)(AddElement(
-		new mse::gui::Hint(
+	classTraitHint = (mse::gui::HintWithCaption*)(AddElement(
+		new mse::gui::HintWithCaption(
 			this,
 			nullptr,
+			U"",
 			U"",
 			{0, 0, 200, 48},
 			{64, 32, 32, 255},
@@ -368,7 +370,7 @@ void CharacterCreateUILayer::UpdateClassTips()
 	DTetris::Classes characterClass = game.inputClass;
 
 	strstream <<
-	"Подсказки:  \n\n";
+	"Подсказки:\n\n";
 
 	strstream << utf8::utf32to8(gameDB.classes[characterClass].tips);
 
@@ -379,7 +381,10 @@ void CharacterCreateUILayer::UpdateClassTips()
 
 	classTraitTextBox->ChangeText(gameDB.traits[gameDB.classes[characterClass].startingTrait].name);
 
-	classTraitHint->ChangeText(gameDB.traits[gameDB.classes[characterClass].startingTrait].description);
+	classTraitHint->ChangeText(
+		gameDB.traits[gameDB.classes[characterClass].startingTrait].name,
+		gameDB.traits[gameDB.classes[characterClass].startingTrait].description
+	);
 }
 
 void CharacterCreateUILayer::ChooseClass(DTetris::Classes classChosen)

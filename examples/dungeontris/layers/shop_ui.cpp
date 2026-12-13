@@ -115,6 +115,28 @@ void ShopWeaponsUILayer::OnInit()
 			PickWeapon(i + offset, this);
 		};
 	}
+
+	// hints
+	for (size_t i = 0; i < 6; ++i)
+	{
+		weaponsHintsGUIElements.push_back(
+			(mse::gui::HintWithCaption*)(AddElement(new mse::gui::HintWithCaption(
+				this,
+				weaponsGUIElements[i],
+				gameDB.weapons[i + offset].name,
+				gameDB.weapons[i + offset].description,
+				{(int)i, 0, 200, 40},
+				{32, 32, 32, 196},
+				{218, 218, 255, 255},
+				nullptr,
+				1,
+				true,
+				{255, 255, 255, 255}
+			)))
+		);
+
+		MSE_LOG("HintItem id=", weaponsHintsGUIElements[i]->id);
+	}
 }
 
 void ShopWeaponsUILayer::OnUpdate(mse::TimeType t)
@@ -206,11 +228,12 @@ void ShopTraitsUILayer::OnInit()
 	for (size_t i = 0; i < 18; ++i)
 	{
 		traitsHintsGUIElements.push_back(
-			(mse::gui::Hint*)(AddElement(new mse::gui::Hint(
+			(mse::gui::HintWithCaption*)(AddElement(new mse::gui::HintWithCaption(
 				this,
-				nullptr,
+				traitsGUIElements[i],
+				gameDB.traits[(DTetris::Traits)(i + offset)].name,
 				gameDB.traits[(DTetris::Traits)(i + offset)].description,
-				{(int)i, 0, 200, 30},
+				{(int)i, 0, 200, 40},
 				{32, 32, 32, 196},
 				{218, 218, 255, 255},
 				nullptr,
@@ -220,7 +243,6 @@ void ShopTraitsUILayer::OnInit()
 			)))
 		);
 
-		traitsHintsGUIElements[i]->BindTo(traitsGUIElements[i]);
 		MSE_LOG("HintItem id=", traitsHintsGUIElements[i]->id);
 	}
 }

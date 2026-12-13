@@ -1,6 +1,7 @@
 #ifndef DUNGEONTRIS_GUI_H
 #define DUNGEONTRIS_GUI_H
 
+#include "mse/systems/resources/resource_manager.h"
 #include <mse/systems/windows/layers/gui/guiitem.h>
 #include <mse/systems/windows/layers/gui/items/button.h>
 #include <mse/systems/windows/layers/gui/items/text.h>
@@ -101,7 +102,7 @@ namespace mse
 			// bool showBorder = false;
 			// std::vector<GUIItem> elements = {};
 
-			void ChangeText(const std::u32string& text);
+			void ChangeText(const std::u32string& caption, const std::u32string& text);
 			void BindTo(GUIItem* parent);
 			void UnBind(bool die = false);
 
@@ -110,8 +111,7 @@ namespace mse
 			std::u32string m_caption = U"";
 			std::u32string m_text = U"";
 
-			Text* hintCaption = nullptr;
-			Text* hintText = nullptr;
+			Resource* m_hintTexture = nullptr;
 
 			int m_pxSize = 1;
 			glm::uvec4 m_backgroundColor = {0, 0, 0, 0};
