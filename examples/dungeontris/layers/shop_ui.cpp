@@ -122,7 +122,7 @@ void ShopWeaponsUILayer::OnInit()
 		weaponsHintsGUIElements.push_back(
 			(mse::gui::HintWithCaption*)(AddElement(new mse::gui::HintWithCaption(
 				this,
-				weaponsGUIElements[i],
+				nullptr,
 				gameDB.weapons[i + offset].name,
 				gameDB.weapons[i + offset].description,
 				{(int)i, 0, 200, 40},
@@ -134,6 +134,7 @@ void ShopWeaponsUILayer::OnInit()
 				{255, 255, 255, 255}
 			)))
 		);
+		weaponsHintsGUIElements[i]->BindTo(weaponsGUIElements[i]);
 
 		MSE_LOG("HintItem id=", weaponsHintsGUIElements[i]->id);
 	}
@@ -230,7 +231,7 @@ void ShopTraitsUILayer::OnInit()
 		traitsHintsGUIElements.push_back(
 			(mse::gui::HintWithCaption*)(AddElement(new mse::gui::HintWithCaption(
 				this,
-				traitsGUIElements[i],
+				nullptr,
 				gameDB.traits[(DTetris::Traits)(i + offset)].name,
 				gameDB.traits[(DTetris::Traits)(i + offset)].description,
 				{(int)i, 0, 200, 40},
@@ -242,6 +243,7 @@ void ShopTraitsUILayer::OnInit()
 				{255, 255, 255, 255}
 			)))
 		);
+		traitsHintsGUIElements[i]->BindTo(traitsGUIElements[i]);
 
 		MSE_LOG("HintItem id=", traitsHintsGUIElements[i]->id);
 	}

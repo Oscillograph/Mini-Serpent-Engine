@@ -157,6 +157,7 @@ public:
 
     std::vector<mse::gui::StoreItem*> weaponsGUIElements = {};
     std::vector<mse::gui::HintWithCaption*> weaponsHintsGUIElements = {};
+    // std::vector<mse::gui::Hint*> weaponsHintsGUIElements = {};
 };
 
 void PickTrait(DTetris::Traits trait, mse::Layer* layer = nullptr);
@@ -175,6 +176,7 @@ public:
 
     std::vector<mse::gui::StoreItem*> traitsGUIElements = {};
     std::vector<mse::gui::HintWithCaption*> traitsHintsGUIElements = {};
+    // std::vector<mse::gui::Hint*> traitsHintsGUIElements = {};
 };
 
 class WinnerUILayer : public mse::Layer

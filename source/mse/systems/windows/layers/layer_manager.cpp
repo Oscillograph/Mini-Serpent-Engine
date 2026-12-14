@@ -142,8 +142,10 @@ namespace mse
 			m_screen[i] = -1;
 		}
 		
-		for (Layer* layer : m_layers)
+		for (size_t i = 0; i < m_layers.size(); ++i)
 		{
+			Layer* layer = m_layers[i];
+
 			if (layer != nullptr)
 			{
 				if (layer->enabled)
