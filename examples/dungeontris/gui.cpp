@@ -427,15 +427,6 @@ namespace mse
 			m_showBorder = border;
 			isVisible = false;
 
-			layerMask.resize(area.z * layerArea.w);
-			for (size_t x = 0; x < (size_t)layerArea.z; ++x)
-			{
-				for (size_t y = 0; y < (size_t)layerArea.w; ++y)
-				{
-					layerMask[x + y*layerArea.z] = id;
-				}
-			}
-
 			// init texture and draw upon it
 			m_hintTexture = ResourceManager::CreateTexture(
 				windowUser,
