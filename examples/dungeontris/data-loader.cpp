@@ -190,7 +190,8 @@ namespace DTetris
                     !data[i]["sprite_whole_area"] ||
                     !data[i]["sprite_handle_area"] ||
                     !data[i]["sprite_button_area"] ||
-                    !data[i]["cost"])
+                    !data[i]["cost"] ||
+                    !data[i]["shop"])
                 {
                     return false;
                 }
@@ -206,7 +207,8 @@ namespace DTetris
                     data[i]["sprite_whole_area"].as<glm::uvec4>(),
                     data[i]["sprite_handle_area"].as<glm::uvec4>(),
                     data[i]["sprite_button_area"].as<glm::uvec4>(),
-                    data[i]["cost"].as<int>()
+                    data[i]["cost"].as<int>(),
+                    data[i]["shop"].as<bool>()
                 };
             }
 
@@ -232,7 +234,8 @@ namespace DTetris
                     !data[i]["defense_piercing"] ||
                     !data[i]["defense_skill"] ||
                     !data[i]["defense_stats"] ||
-                    !data[i]["cost"])
+                    !data[i]["cost"] ||
+                    !data[i]["shop"])
                 {
                     return false;
                 }
@@ -245,7 +248,8 @@ namespace DTetris
                     data[i]["defense_piercing"].as<float>(),
                     data[i]["defense_skill"].as<float>(),
                     data[i]["defense_stats"].as<float>(),
-                    data[i]["cost"].as<int>()
+                    data[i]["cost"].as<int>(),
+                    data[i]["shop"].as<bool>()
                 };
             }
 
@@ -269,7 +273,8 @@ namespace DTetris
                     !data[i]["type_hardcoded"] ||
                     !data[i]["description"] ||
                     !data[i]["sprite_area"] ||
-                    !data[i]["cost"])
+                    !data[i]["cost"] ||
+                    !data[i]["shop"])
                 {
                     return false;
                 }
@@ -279,7 +284,8 @@ namespace DTetris
                     utf8::utf8to32(data[i]["name"].as<std::string>()),
                     utf8::utf8to32(data[i]["description"].as<std::string>()),
                     data[i]["sprite_area"].as<glm::uvec4>(),
-                    data[i]["cost"].as<int>()
+                    data[i]["cost"].as<int>(),
+                    data[i]["shop"].as<bool>()
                 };
             }
 

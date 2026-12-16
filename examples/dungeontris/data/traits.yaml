@@ -7,12 +7,14 @@
   description: Ничего
   sprite_area: [0, 0, 0, 0]
   cost: 0
+  shop: false
 - type_hardcoded: 1
   name: Рывок
   description: |
     удвоенный урон первую атаку
   sprite_area: [600, 95, 40, 27]
   cost: 0
+  shop: true
 - type_hardcoded: 2
   name: Ярость
   description: |
@@ -20,72 +22,84 @@
     -1 к урону во все остальные
   sprite_area: [560, 95, 40, 27]
   cost: 0
+  shop: true
 - type_hardcoded: 3
   name: Скрытый удар
   description: |
     +1 к урону, если ловчее цели
   sprite_area: [520, 95, 40, 27]
   cost: 20
+  shop: true
 - type_hardcoded: 4
   name: Щит
   description: |
     защита 3, если сильнее цели
   sprite_area: [600, 68, 40, 27]
   cost: 25
+  shop: true
 - type_hardcoded: 5
   name: Видал такое
   description: |
     +50 к здоровью
   sprite_area: [0, 0, 0, 0]
   cost: 1
+  shop: true
 - type_hardcoded: 6
   name: Толстокожий
   description: |
     ущерб снижается на значение выносливости
   sprite_area: [520, 68, 40, 27]
   cost: 45
+  shop: true
 - type_hardcoded: 7
   name: Ловкач
   description: |
     +1 к ловкости
   sprite_area: [480, 68, 40, 27]
   cost: 10
+  shop: true
 - type_hardcoded: 8
   name: Силач
   description: |
     +1 к силе
   sprite_area: [400, 68, 40, 27]
   cost: 10
+  shop: true
 - type_hardcoded: 9
   name: Выживальщик
   description: |
     +1 к выносливости
   sprite_area: [440, 68, 40, 27]
   cost: 10
+  shop: true
 - type_hardcoded: 10
   name: Не режется
   description: |
     иммунитет к режущему оружию
   sprite_area: [0, 0, 0, 0]
   cost: 25
+  shop: true
 - type_hardcoded: 11
   name: Яд
   description: |
     +N к урону, где N - номер боя
   sprite_area: [440, 95, 40, 27]
   cost: 45
+  shop: true
 - type_hardcoded: 12
   name: Огненный дых
   description: |
     +3 к урону каждый третий ход
   sprite_area: [440, 122, 40, 27]
   cost: 45
+  shop: true
 - type_hardcoded: 13
   name: Медитация
   description: |
     лечит 1 здоровья каждые 10 ходов
   sprite_area: [560, 68, 40, 27]
   cost: 20
+  shop: true
 - type_hardcoded: 14
   name: Печать хаоса
   description: |
@@ -93,27 +107,32 @@
     Финальный босс - не дракон.
   sprite_area: [400, 95, 40, 27]
   cost: 90
+  shop: true
 - type_hardcoded: 15
   name: Школа Бобра
   description: |
     удваивает запасы золота после каждого боя
   sprite_area: [520, 122, 40, 27]
   cost: 0
+  shop: true
 - type_hardcoded: 16
   name: Танцор Диско
   description: |
     первые 30 ходов неуязвим
   sprite_area: [560, 122, 40, 27]
   cost: 0
+  shop: true
 - type_hardcoded: 17
   name: Цвет космоса
   description: |
     необычные блоки появляются чаще
   sprite_area: [600, 122, 40, 27]
   cost: 0
+  shop: true
 - type_hardcoded: 18
   name: Затмение
   description: |
     возрождается один раз за бой
   sprite_area: [400, 122, 40, 27]
   cost: 0
+  shop: true

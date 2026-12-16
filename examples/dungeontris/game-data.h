@@ -22,8 +22,26 @@ namespace DTetris
         gameDB.level_max = 3;
         
         LoadWeapons(gameDB);
+
+        for (size_t i = 0; i < gameDB.weapons.size(); ++i)
+        {
+            if (gameDB.weapons[i].shop)
+            {
+                gameDB.weapons_shop.push_back(&(gameDB.weapons[i]));
+            }
+        }
+
         LoadArmors(gameDB);
         LoadTraits(gameDB);
+
+        for (auto it = gameDB.traits.begin(); it != gameDB.traits.end(); ++it)
+        {
+            if (it->second.shop)
+            {
+                gameDB.traits_shop.push_back(&(it->second));
+            }
+        }
+
         LoadDamageTypes(gameDB);
         LoadClasses(gameDB);
         // TODO: split character set into categories by level

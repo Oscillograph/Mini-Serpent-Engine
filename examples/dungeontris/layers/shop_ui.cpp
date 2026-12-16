@@ -195,45 +195,45 @@ void ShopTraitsUILayer::OnInit()
 	size_t offset = 1; // because 0 is not collectible
 
 	// traits
-	for (size_t i = 0; i < 18; ++i)
+	for (size_t i = 0; (i < 18) || (i < gameDB.traits_shop.size()); ++i)
 	{
 		traitsGUIElements.push_back(
 			(mse::gui::StoreItem*)(AddElement(new mse::gui::StoreItem(
 				this,
 				{ 35 + 40*(i - 6*(i / 6)), 100 + 30*(i / 6), 40, 27},
-				gameDB.traits[(DTetris::Traits)(i + offset)].sprite_area,
-				gameDB.traits[(DTetris::Traits)(i + offset)].cost
+				gameDB.traits_shop[i]->sprite_area,
+				gameDB.traits_shop[i]->cost
 			)))
 		);
 		MSE_LOG("ShopItem id=", traitsGUIElements[i]->id);
 
-		if (game.shop_traits[(DTetris::Traits)(i + offset)])
+		if (game.shop_traits[gameDB.traits_shop[i]->type])
 		{
 			traitsGUIElements[i]->state += mse::gui::StoreItemStates::Bought;
 		}
 
-		if (((DTetris::Traits)(i + offset) == game.playerCharacter.traits[(size_t)DTetris::TraitSlot::A]) ||
-			((DTetris::Traits)(i + offset) == game.playerCharacter.traits[(size_t)DTetris::TraitSlot::B]) ||
-			((DTetris::Traits)(i + offset) == game.playerCharacter.traits[(size_t)DTetris::TraitSlot::C]))
+		if ((gameDB.traits_shop[i]->type == game.playerCharacter.traits[(size_t)DTetris::TraitSlot::A]) ||
+			(gameDB.traits_shop[i]->type == game.playerCharacter.traits[(size_t)DTetris::TraitSlot::B]) ||
+			(gameDB.traits_shop[i]->type == game.playerCharacter.traits[(size_t)DTetris::TraitSlot::C]))
 		{
 			traitsGUIElements[i]->state += mse::gui::StoreItemStates::Equipped;
 		}
 
-		traitsGUIElements[i]->callbacks[mse::EventTypes::GUIItemMouseButtonUp] = [&, i, offset](SDL_Event* event){
-			PickTrait((DTetris::Traits)(i + offset), this);
+		traitsGUIElements[i]->callbacks[mse::EventTypes::GUIItemMouseButtonUp] = [&, i](SDL_Event* event){
+			PickTrait(gameDB.traits_shop[i]->type, this);
 		};
 	}
 
 	// TODO: fix mse::gui::StoreItem inner hierarchy interaction with mse::gui::Hint
 	// hints
-	for (size_t i = 0; i < 18; ++i)
+	for (size_t i = 0; (i < 18) || (i < gameDB.traits_shop.size()); ++i)
 	{
 		traitsHintsGUIElements.push_back(
 			(mse::gui::HintWithCaption*)(AddElement(new mse::gui::HintWithCaption(
 				this,
 				nullptr,
-				gameDB.traits[(DTetris::Traits)(i + offset)].name,
-				gameDB.traits[(DTetris::Traits)(i + offset)].description,
+				gameDB.traits[gameDB.traits_shop[i]->type].name,
+				gameDB.traits[gameDB.traits_shop[i]->type].description,
 				{(int)i, 0, 200, 40},
 				{32, 32, 32, 196},
 				{218, 218, 255, 255},
@@ -266,9 +266,16 @@ void PickTrait(DTetris::Traits trait, mse::Layer* layer)
 			{
 				game.playerCharacter.blocks[DTetris::BlockType::Treasure] = game.playerCharacter.blocks[DTetris::BlockType::Treasure] - gameDB.traits[trait].cost;
 
-				if (!(((ShopTraitsUILayer*)layer)->traitsGUIElements[(size_t)trait - offset]->state & mse::gui::StoreItemStates::Bought))
+				for (size_t i = 0; (i < 18) || (i < gameDB.traits_shop.size()); ++i)
 				{
-					((ShopTraitsUILayer*)layer)->traitsGUIElements[(size_t)trait - offset]->state += mse::gui::StoreItemStates::Bought;
+					if (gameDB.traits_shop[i]->type == trait)
+					{
+						if (!(((ShopTraitsUILayer*)layer)->traitsGUIElements[i]->state & mse::gui::StoreItemStates::Bought))
+						{
+							((ShopTraitsUILayer*)layer)->traitsGUIElements[i]->state += mse::gui::StoreItemStates::Bought;
+							break;
+						}
+					}
 				}
 
 				game.shop_traits[trait] = true;
@@ -283,9 +290,16 @@ void PickTrait(DTetris::Traits trait, mse::Layer* layer)
 				// unpick
 				game.playerCharacter.traits[(size_t)game.traitSlot] = DTetris::Traits::None;
 
-				if (((ShopTraitsUILayer*)layer)->traitsGUIElements[(size_t)trait - offset]->state & mse::gui::StoreItemStates::Equipped)
+				for (size_t i = 0; (i < 18) || (i < gameDB.traits_shop.size()); ++i)
 				{
-					((ShopTraitsUILayer*)layer)->traitsGUIElements[(size_t)trait - offset]->state -= mse::gui::StoreItemStates::Equipped;
+					if (gameDB.traits_shop[i]->type == trait)
+					{
+						if (((ShopTraitsUILayer*)layer)->traitsGUIElements[i]->state & mse::gui::StoreItemStates::Equipped)
+						{
+							((ShopTraitsUILayer*)layer)->traitsGUIElements[i]->state -= mse::gui::StoreItemStates::Equipped;
+							break;
+						}
+					}
 				}
 
 				game.playerCharacterUpdated = true;
@@ -294,9 +308,16 @@ void PickTrait(DTetris::Traits trait, mse::Layer* layer)
 				// pick
 				game.playerCharacter.traits[(size_t)game.traitSlot] = trait;
 
-				if (!(((ShopTraitsUILayer*)layer)->traitsGUIElements[(size_t)trait - offset]->state & mse::gui::StoreItemStates::Equipped))
+				for (size_t i = 0; (i < 18) || (i < gameDB.traits_shop.size()); ++i)
 				{
-					((ShopTraitsUILayer*)layer)->traitsGUIElements[(size_t)trait - offset]->state += mse::gui::StoreItemStates::Equipped;
+					if (gameDB.traits_shop[i]->type == trait)
+					{
+						if (!(((ShopTraitsUILayer*)layer)->traitsGUIElements[i]->state & mse::gui::StoreItemStates::Equipped))
+						{
+							((ShopTraitsUILayer*)layer)->traitsGUIElements[i]->state += mse::gui::StoreItemStates::Equipped;
+							break;
+						}
+					}
 				}
 
 				// make sure we don't pick the same trait twice

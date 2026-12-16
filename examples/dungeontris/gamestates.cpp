@@ -193,20 +193,22 @@ bool CharacterCreatePageState::OnEnter(mse::Layer* pass_layer)
     game.battleJustFinished = false;
     game.inputClass = DTetris::Classes::None;
 
+    // TODO: refactor names of these.
+    // game.shop_traits and game.shop_weapons are maps of flags whether a trait/item has been bought
     game.shop_traits.clear();
-    for (size_t i = 0; i < gameDB.traits.size(); ++i)
+    for (size_t i = 0; i < gameDB.traits_shop.size(); ++i)
     {
-        if (gameDB.traits[(DTetris::Traits)i].type != DTetris::Traits::None)
+        if (gameDB.traits[gameDB.traits_shop[i]->type].type != DTetris::Traits::None)
         {
-            game.shop_traits[(DTetris::Traits)i] = false;
+            game.shop_traits[gameDB.traits_shop[i]->type] = false;
         }
     }
     game.shop_weapons.clear();
-    for (size_t i = 0; i < gameDB.weapons.size(); ++i)
+    for (size_t i = 0; i < gameDB.weapons_shop.size(); ++i)
     {
-        if (gameDB.weapons[i].sprite != DTetris::WeaponSpriteType::None)
+        if (gameDB.weapons_shop[i]->sprite != DTetris::WeaponSpriteType::None)
         {
-            game.shop_weapons[(DTetris::WeaponSpriteType)i] = false;
+            game.shop_weapons[gameDB.weapons_shop[i]->sprite] = false;
         }
     }
 

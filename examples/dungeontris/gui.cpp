@@ -608,7 +608,7 @@ namespace mse
 				// override parent's callbacks
 				m_parent->callbacks[mse::EventTypes::GUIItemMouseOver] = [&](SDL_Event* event)
 				{
-					MSE_TRACE("HintWithCaption parent: GuiItemMouseOver");
+					// MSE_TRACE("HintWithCaption parent: GuiItemMouseOver");
 					MoveHintText(event);
 
 					if (!isVisible)
@@ -624,7 +624,7 @@ namespace mse
 
 				m_parent->callbacks[mse::EventTypes::GUIItemMouseMove] = [&](SDL_Event* event)
 				{
-					MSE_TRACE("HintWithCaption parent: GuiItemMouseMove");
+					// MSE_TRACE("HintWithCaption parent: GuiItemMouseMove");
 					MoveHintText(event);
 
 					if (!isVisible)
@@ -640,7 +640,7 @@ namespace mse
 
 				m_parent->callbacks[mse::EventTypes::GUIItemMouseOut] = [&](SDL_Event* event)
 				{
-					MSE_TRACE("HintWithCaption parent: GuiItemMouseOut");
+					// MSE_TRACE("HintWithCaption parent: GuiItemMouseOut");
 					MoveHintText(event);
 
 					if (isVisible)
@@ -713,7 +713,7 @@ namespace mse
 				layerArea.y = 0;
 			}
 
-			MSE_TRACE("HintWithCaption::MoveHintText: ", layerArea.x, ", ", layerArea.y);
+			// MSE_TRACE("HintWithCaption::MoveHintText: ", layerArea.x, ", ", layerArea.y);
 		}
 	}
 }

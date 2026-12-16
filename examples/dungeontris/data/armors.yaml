@@ -15,6 +15,7 @@
   defense_skill: 0.0
   defense_stats: 0.0
   cost: 5
+  shop: false
 - name: Кольчуга
   defense_cutting: 2.0
   defense_crushing: 1.0
@@ -22,6 +23,7 @@
   defense_skill: 0.5
   defense_stats: 0.5
   cost: 9
+  shop: false
 - name: Латы
   defense_cutting: 3.0
   defense_crushing: 2.0
@@ -29,3 +31,4 @@
   defense_skill: 1.0
   defense_stats: 1.0
   cost: 15
+  shop: false

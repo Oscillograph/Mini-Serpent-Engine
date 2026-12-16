@@ -192,6 +192,7 @@ namespace DTetris
         glm::uvec4 sourceHandleArea = {0, 0, 0, 0}; // where the handle is on that whole area
         glm::uvec4 sourceButtonArea = {0, 0, 0, 0}; // button for shop
         int cost = 0;
+        bool shop = false;
     };
 
     struct Armor : Item
@@ -203,7 +204,7 @@ namespace DTetris
         float skill_defence = 0.0;
         float stats_defence = 0.0;
         int cost = 0;
-
+        bool shop = false;
     };
 
     enum class Traits : int
@@ -275,6 +276,7 @@ namespace DTetris
         std::u32string description = U"";
         glm::uvec4 sprite_area = {0, 0, 0, 0}; // button for shop
         int cost = 0;
+        bool shop = false;
     };
     
     struct CharacterClass
@@ -302,10 +304,12 @@ namespace DTetris
 
     struct GameDB
     {
-        std::unordered_map<size_t, Weapon> weapons = {};
+        std::unordered_map<size_t, Weapon> weapons = {}; // TODO: why do i still need an unordered map here?
         std::unordered_map<DamageType, DamageTypeName> damageTypes = {};
         std::unordered_map<size_t, Armor> armors = {};
         std::unordered_map<Traits, Trait> traits = {};
+        std::vector<Trait*> traits_shop = {};
+        std::vector<Weapon*> weapons_shop = {};
         std::unordered_map<Classes, CharacterClass> classes = {};
         // std::unordered_map<int, Character> characters = {};
         std::vector<Character> characters = {};
