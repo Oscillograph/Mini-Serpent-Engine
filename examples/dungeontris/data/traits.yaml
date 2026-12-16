@@ -41,7 +41,7 @@
   name: Видал такое
   description: |
     +50 к здоровью
-  sprite_area: [0, 0, 0, 0]
+  sprite_area: [480, 95, 40, 27]
   cost: 1
   shop: true
 - type_hardcoded: 6
@@ -76,7 +76,7 @@
   name: Не режется
   description: |
     иммунитет к режущему оружию
-  sprite_area: [0, 0, 0, 0]
+  sprite_area: [480, 122, 40, 27]
   cost: 25
   shop: true
 - type_hardcoded: 11
