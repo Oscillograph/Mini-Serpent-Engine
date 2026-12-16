@@ -160,7 +160,7 @@ namespace mse
 					{
 						for (std::pair<int, GUIItem*> item : layer->GetElements())
 						{
-							if (item.second->layerMask.size() > 0)
+							if (item.second->isEnabled && item.second->layerMask.size() > 0)
 							{
 								for (x_screen = item.second->layerArea.x, x_mask = 0;
 									(x_screen < item.second->layerArea.x + item.second->layerArea.z) && (x_screen < winWidth);
